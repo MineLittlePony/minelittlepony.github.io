@@ -36,4 +36,6 @@ jobs:
         run: |
           git config user.email "github-actions[bot]@github.com"
           git config user.name "Github Actions"
-          git commit -am 'Auto-fix lint and style issues' || true
+          if git commit -am 'Auto-fix lint and style issues'; then
+            git push
+          fi
