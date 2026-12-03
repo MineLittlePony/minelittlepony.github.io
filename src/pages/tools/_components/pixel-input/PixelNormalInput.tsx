@@ -18,7 +18,14 @@ export function PixelNormalInput({ pixel }: PixelInputProps) {
       collection={collection}
       value={[value]}
       onValueChange={({ items }) => items[0] && pixel.atom.set(items[0].color)}
-      renderValue={([item]) => <PixelLabel label={item ? collection.stringifyItem(item) : 'Unknown'} color={item?.color ?? color} />}
+      renderValue={([item]) => (
+        <PixelLabel
+          label={item
+            ? collection.stringifyItem(item)
+            : 'Unknown'}
+          color={item?.color ?? color}
+        />
+      )}
       renderItem={item => <PixelLabel label={collection.stringifyItem(item)} color={item.color} />}
     />
   )

@@ -33,7 +33,9 @@ export function DownloadsApp() {
               value={value}
               onChange={(e) => {
                 const value = e.currentTarget.value
-                context.$selectedVersion.set(value === 'latest' ? null : value)
+                context.$selectedVersion.set(value === 'latest'
+                  ? null
+                  : value)
               }}
             >
               <option>latest</option>

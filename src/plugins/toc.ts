@@ -50,7 +50,9 @@ export function satteriToc() {
             properties: {
               className: ['toc'],
             },
-            children: [createList(headings)],
+            children: [
+              createList(headings),
+            ],
           })
         },
       }),
@@ -78,7 +80,11 @@ function createList(headings: Heading[]): ElementContent {
             { type: 'text', value: hdg.text },
           ],
         },
-        ...(hdg.children.length === 0 ? [] : [createList(hdg.children)]),
+        ...(hdg.children.length === 0
+          ? []
+          : [
+              createList(hdg.children),
+            ]),
       ],
     })),
   }

@@ -7,7 +7,9 @@ import { SettingsRowClassName } from '../SettingsRow'
 
 export function PixelRawInput({ pixel }: PixelInputProps) {
   const color = useAtomValue(pixel.atom)
-  const value = typeof color === 'number' ? parseColor(int2hex(color)) : color
+  const value = typeof color === 'number'
+    ? parseColor(int2hex(color))
+    : color
 
   return (
     <ColorPicker

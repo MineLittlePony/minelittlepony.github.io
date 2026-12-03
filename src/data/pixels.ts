@@ -78,7 +78,9 @@ export const Pixels: PixelInfo[] = [
     type: 'RAW',
     x: 0,
     y: 1,
-    options: [{ color: 0x000000, label: 'Any color of your choice' }],
+    options: [
+      { color: 0x000000, label: 'Any color of your choice' },
+    ],
   },
   {
     name: 'Wearables',
@@ -113,7 +115,9 @@ export const Pixels: PixelInfo[] = [
     type: 'NUMBER',
     x: 2,
     y: 2,
-    options: [{ color: 0x000000, label: `Any integer between 0 and ${0xFFFFFF}` }],
+    options: [
+      { color: 0x000000, label: `Any integer between 0 and ${0xFFFFFF}` },
+    ],
   },
 ]
 

@@ -20,7 +20,9 @@ function defineDownloads(config: DownloadsConfig<DownloadsProject | 'root'>): Do
       return {
         ...group,
         items: group.items.map((item) => {
-          return item === 'root' ? config.rootProject : item
+          return item === 'root'
+            ? config.rootProject
+            : item
         }),
       }
     }),

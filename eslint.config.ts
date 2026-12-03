@@ -11,7 +11,10 @@ export default antfu({
 
     'curly': ['error', 'multi-line', 'consistent'],
     'style/brace-style': ['error', '1tbs'],
-    'style/jsx-one-expression-per-line': ['error', { allow: 'non-jsx' }],
+    'style/jsx-one-expression-per-line': [
+      'error',
+      { allow: 'non-jsx' },
+    ],
   },
   ignores: ['src/**/*.gen.*'],
 })
