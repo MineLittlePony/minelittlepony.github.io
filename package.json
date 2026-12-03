@@ -8,8 +8,16 @@
     "#tailwind.css": "./src/styles/index.css"
   },
   "devEngines": {
-    "runtime": { "name": "node", "version": "^24.22.0", "onFail": "download" },
-    "packageManager": { "name": "pnpm", "version": "^12.8.1", "onFail": "download" }
+    "runtime": {
+      "name": "node",
+      "version": "^24.22.0",
+      "onFail": "download"
+    },
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^12.8.1",
+      "onFail": "download"
+    }
   },
   "scripts": {
     "dev": "astro dev",
@@ -23,7 +31,6 @@
   "dependencies": {
     "@ark-ui/react": "^5.39.2",
     "@atomous/react": "^0.1.2",
-
     "astro-seo-metadata": "^0.6.0",
     "atomous": "^0.3.0",
     "clsx": "^2.1.1",
@@ -39,11 +46,11 @@
   },
   "devDependencies": {
     "@antfu/eslint-config": "^10.0.0",
-    "@astrojs/check": "^0.9.10",
-    "@astrojs/markdown-satteri": "^0.4.2",
-    "@astrojs/mdx": "^8.0.2",
-    "@astrojs/react": "^7.0.0",
-    "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/markdown-satteri": "^0.4.10",
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/react": "^7.1.9",
+    "@astrojs/sitemap": "^3.7.7",
     "@eslint-react/eslint-plugin": "^5.23.3",
     "@iconify-json/fa7-brands": "^1.2.4",
     "@iconify-json/fa7-solid": "^1.2.5",
@@ -56,19 +63,19 @@
     "@types/node": "^26.6.3",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "astro": "^7.3.5",
+    "astro": "^7.4.14",
     "eslint": "^10.11.0",
-    "eslint-plugin-astro": "^3.2.1",
+    "eslint-plugin-astro": "^3.2.3",
     "eslint-plugin-better-tailwindcss": "^4.7.0",
     "eslint-plugin-format": "^2.0.1",
     "eslint-plugin-react-refresh": "^0.5.7",
     "github-slugger": "^2.0.0",
     "openapi-typescript": "^7.13.0",
-    "prettier-plugin-astro": "^1.1.0",
-    "satteri": "^0.10.5",
-    "satteri-autolink-headings": "^0.1.1",
-    "satteri-callouts": "^1.0.1",
-    "satteri-slug": "^0.1.1",
+    "prettier-plugin-astro": "^1.1.2",
+    "satteri": "^0.11.7",
+    "satteri-autolink-headings": "^0.3.1",
+    "satteri-callouts": "^1.0.2",
+    "satteri-slug": "^0.3.1",
     "sharp": "^0.35.5",
     "tailwindcss": "^4.3.3",
     "typescript": "^6.0.3"

@@ -1,4 +1,4 @@
-import type { HastPluginEntry } from 'satteri'
+import type { MdastPluginEntry } from 'satteri'
 import { satteri } from '@astrojs/markdown-satteri'
 import mdx from '@astrojs/mdx'
 import react from '@astrojs/react'
@@ -11,7 +11,7 @@ import satteriSlug from 'satteri-slug'
 import { satteriToc } from '~/plugins/toc'
 import { satteriWrap } from '~/plugins/wrap'
 
-function setLayout(): HastPluginEntry {
+function setLayout(): MdastPluginEntry {
   return (ctx) => {
     ctx.data.astro!.frontmatter.layout = '~/layouts/markdown/MarkdownLayout.astro'
   }
