@@ -1,0 +1,40 @@
+name: ESLint auto-fix
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  run-linters:
+    name: Run linters
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup node
+        uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+
+      - name: Install packages
+        run: pnpm install
+
+      - name: Run linter
+        run: pnpm lint:fix
+
+      - name: Commit changes
+        if: always()
+        run: |
+          git commit \
+            --all \
+            --author 'Github Actions <github-actions[bot]@github.com>' \
+            --message 'Auto-fix lint and style issues'
