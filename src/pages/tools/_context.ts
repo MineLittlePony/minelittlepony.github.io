@@ -40,7 +40,9 @@ const $context = computed(async (get) => {
     const skinSizeShift = $skinSizeShift.get()
 
     const width = 64 << skinSizeShift
-    const height = source.width === source.height ? width : width / 2
+    const height = source.width === source.height
+      ? width
+      : width / 2
 
     const result = createCanvasContext(width, height)
     result.drawImage(source, 0, 0, width, height)
@@ -91,7 +93,9 @@ function getPixelColor(pixel: PixelInfo, ctx: CanvasRenderingContext2D) {
 }
 
 export function normalizeColor(color: number | Color) {
-  return typeof color === 'number' ? color : color.toHexInt()
+  return typeof color === 'number'
+    ? color
+    : color.toHexInt()
 }
 
 function createConvertedCanvasAtom(ctx: CanvasRenderingContext2D) {

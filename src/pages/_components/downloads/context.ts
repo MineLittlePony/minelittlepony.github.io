@@ -56,7 +56,9 @@ export const $context = loadable(computed(async (_get, signal) => {
   })
 
   const $gameVersionsParam = computed(() => {
-    return JSON.stringify([$currentVersion.get()])
+    return JSON.stringify([
+      $currentVersion.get(),
+    ])
   })
 
   const projectsData = mapValues(projectsDict, (project) => {

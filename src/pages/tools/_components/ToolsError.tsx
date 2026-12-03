@@ -6,7 +6,9 @@ export function ToolsError() {
 
   if (!error) return null
 
-  const message = error instanceof Error ? error.message : String(error)
+  const message = error instanceof Error
+    ? error.message
+    : String(error)
 
   return (
     <div className="flex items-center gap-2 font-bold text-red-500">

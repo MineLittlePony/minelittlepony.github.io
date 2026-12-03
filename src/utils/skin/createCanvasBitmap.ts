@@ -6,7 +6,9 @@ export async function createCanvasBitmap(source: ImageBitmapSource) {
 
   try {
     const width = floorPowerOfTwo(image.width)
-    const height = image.width <= image.height ? width : width / 2
+    const height = image.width <= image.height
+      ? width
+      : width / 2
 
     if (width !== image.width || height !== image.height) {
       console.warn(`Image size has been floored from ${image.width}x${image.height} to ${width}x${height}`)

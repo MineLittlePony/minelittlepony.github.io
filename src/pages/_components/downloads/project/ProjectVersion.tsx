@@ -17,7 +17,9 @@ export function ProjectVersion({ gameVersion, projectId, versionsState }: Projec
 
   const fullVersion = version.version_number
   const projectVersion = fullVersion?.split('+')[0]
-  const versionDisplay = projectVersion ? `v${projectVersion}` : 'N/A'
+  const versionDisplay = projectVersion
+    ? `v${projectVersion}`
+    : 'N/A'
 
   return (
     <div className="opacity-50">
