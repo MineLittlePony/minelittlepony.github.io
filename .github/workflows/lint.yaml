@@ -34,7 +34,6 @@ jobs:
       - name: Commit changes
         if: always()
         run: |
-          git commit \
-            --all \
-            --author 'Github Actions <github-actions[bot]@github.com>' \
-            --message 'Auto-fix lint and style issues'
+          git config user.email "github-actions[bot]@github.com"
+          git config user.name "Github Actions"
+          git commit -am 'Auto-fix lint and style issues' || true
