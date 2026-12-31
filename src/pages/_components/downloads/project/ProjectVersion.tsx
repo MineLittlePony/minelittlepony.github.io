@@ -1,10 +1,10 @@
+import type { ModrinthModel } from 'apiful/schema'
 import type { LoadableState } from 'atomous'
-import type { components } from '~/api/modrinth.gen'
 
 export interface ProjectVersionProps {
   gameVersion: string
   projectId: string
-  versionsState: LoadableState<components['schemas']['Version'][]>
+  versionsState: LoadableState<ModrinthModel<'Version'>[]>
 }
 
 export function ProjectVersion({ gameVersion, projectId, versionsState }: ProjectVersionProps) {
