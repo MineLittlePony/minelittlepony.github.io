@@ -26,7 +26,7 @@
     "check": "astro check",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "openapi:modrinth": "apiful generate --outdir src/api"
+    "prepare:openapi": "apiful generate --outdir src/api"
   },
   "dependencies": {
     "@ark-ui/react": "^5.39.2",

@@ -1,34 +1,26 @@
+import { createClient, openAPIBuilder } from 'apiful'
 import { $fetch } from 'ofetch'
 
-const SKINS_URL = 'https://skins.minelittlepony-mod.com/api/v1/user/lookup/name/%s'
+const hdskinsApi = createClient({
+  baseURL: 'https://skins.minelittlepony-mod.com/api/v1',
+}).with(openAPIBuilder<'hdskins'>())
 
 let controller: AbortController | null = null
 
-interface Texture {
-  url: string
-  metadata?: Record<string, string>
-}
-interface Textures {
-  profileId: string
-  profileName: string
-  textures: Record<string, Texture>
-}
-
-export async function fetchSkin(nickname: string): Promise<File> {
+export async function fetchSkin(name: string): Promise<File> {
   controller?.abort()
   controller = new AbortController()
 
-  const fetch = $fetch.create({
+  const textures = await hdskinsApi('/user/lookup/name/{name}', {
+    path: { name },
     signal: controller.signal,
   })
-
-  const textures = await fetch<Textures>(SKINS_URL.replace('%s', nickname))
   const url = textures.textures?.skin?.url
   if (!url) {
-    throw new Error(`No skin found for name: ${nickname}`)
+    throw new Error(`No skin found for name: ${name}`)
   }
 
-  const blob = await fetch(url, { responseType: 'blob' })
+  const blob = await $fetch(url, { responseType: 'blob', signal: controller.signal })
 
   return new File([blob], `${textures.profileName}.png`)
 }
