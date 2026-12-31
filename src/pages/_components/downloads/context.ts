@@ -1,17 +1,12 @@
-import type { paths } from '~/api/modrinth.gen'
+import { createClient, openAPIBuilder } from 'apiful'
 import { atom, computed, loadable } from 'atomous'
-import { Fetcher } from 'openapi-typescript-fetch'
 import { mapValues, objectify, unique } from 'radashi'
 import { Downloads } from './data'
 
-const fetcher = Fetcher.for<paths>()
-
-fetcher.configure({
-  baseUrl: 'https://api.modrinth.com/v2',
-  init: {
-    cache: 'force-cache',
-  },
-})
+const fetch = createClient({
+  baseURL: 'https://api.modrinth.com/v2',
+  cache: 'force-cache',
+}).with(openAPIBuilder<'modrinth'>())
 
 const RELEASE_REGEX = /^\d+\.\d+(?:\.\d+)?$/
 
@@ -19,15 +14,15 @@ function isRelease(version: string) {
   return RELEASE_REGEX.test(version)
 }
 
-const getProjects = fetcher.path('/projects').method('get').create()
-const getProjectVersion = fetcher.path('/project/{id|slug}/version').method('get').create()
-
 const ids = JSON.stringify(unique(Downloads.groups.map((group) => {
   return group.items.map(item => item.id)
 }).flat()))
 
 export const $context = loadable(computed(async (_get, signal) => {
-  const { data } = await getProjects({ ids }, { signal })
+  const data = await fetch('/projects', {
+    query: { ids },
+    signal,
+  })
 
   const projectsDict = objectify(data, project => project.id)
   const rootProject = projectsDict[Downloads.rootProject.id]
@@ -63,13 +58,14 @@ export const $context = loadable(computed(async (_get, signal) => {
 
   const projectsData = mapValues(projectsDict, (project) => {
     const $versions = loadable(computed(async (get, signal) => {
-      const { data } = await getProjectVersion({
-        'id|slug': project.id,
-        'featured': true,
-        'game_versions': get($gameVersionsParam),
-      }, { signal })
-
-      return data
+      return await fetch('/project/{id|slug}/version', {
+        path: { 'id|slug': project.id },
+        query: {
+          featured: true,
+          game_versions: get($gameVersionsParam),
+        },
+        signal,
+      })
     }))
 
     return { project, $versions }

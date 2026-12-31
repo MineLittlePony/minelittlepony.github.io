@@ -6,15 +6,16 @@ export function ToolsMain() {
   const { getRootProps, getInputProps, open } = useToolsDropzone(true)
 
   return (
-    <div
-      className="flex grid-cols-2 flex-col gap-4 lg:grid"
-      {...getRootProps()}
-    >
+    <div {...getRootProps()}>
       <input {...getInputProps()} />
 
-      <SkinPreview />
+      <div className="flex grid-cols-2 flex-col gap-4 lg:grid">
 
-      <Settings requestFile={open} />
+        <SkinPreview />
+
+        <Settings requestFile={open} />
+
+      </div>
     </div>
   )
 }

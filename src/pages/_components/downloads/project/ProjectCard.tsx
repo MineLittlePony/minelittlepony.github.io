@@ -1,5 +1,5 @@
+import type { ModrinthModel } from 'apiful/schema'
 import type { LoadableAtom } from 'atomous'
-import type { components } from '~/api/modrinth.gen'
 import { useAtomValue } from '@atomous/react'
 import { ProjectFileLink } from './ProjectFileLink'
 import { ProjectIcon } from './ProjectIcon'
@@ -9,8 +9,8 @@ export interface ProjectCardProps {
   gameVersion: string
   projectId: string
   name: string
-  project: components['schemas']['Project']
-  versionsAtom: LoadableAtom<components['schemas']['Version'][]>
+  project: ModrinthModel<'Project'>
+  versionsAtom: LoadableAtom<ModrinthModel<'Version'>[]>
 }
 
 export function ProjectCard({ gameVersion, projectId, name, project, versionsAtom }: ProjectCardProps) {

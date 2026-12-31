@@ -1,9 +1,9 @@
-import type { components } from '~/api/modrinth.gen'
+import type { ModrinthModel } from 'apiful/schema'
 import { AvatarFallback, AvatarImage, AvatarRoot } from '@ark-ui/react'
 import { clsx } from 'clsx/lite'
 
 export interface ProjectIconProps {
-  url: components['schemas']['Project']['icon_url']
+  url: ModrinthModel<'Project'>['icon_url']
   alt: string
 }
 

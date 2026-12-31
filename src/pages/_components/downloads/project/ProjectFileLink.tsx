@@ -1,4 +1,4 @@
-import type { components } from '~/api/modrinth.gen'
+import type { ModrinthModel } from 'apiful/schema'
 import { clsx } from 'clsx/lite'
 import prettyBytes from 'pretty-bytes'
 
@@ -8,7 +8,7 @@ const linkClassName = clsx(rootClassName, 'hover:bg-white/10 sm:hover:bg-white/5
 const NO_FILE_MESSAGE = 'No files avalable'
 
 export interface ProjectFileLinkProps {
-  version: components['schemas']['Version'] | undefined
+  version: ModrinthModel<'Version'> | undefined
 }
 
 export function ProjectFileLink({ version }: ProjectFileLinkProps) {
