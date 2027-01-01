@@ -47,7 +47,7 @@
   "devDependencies": {
     "@antfu/eslint-config": "^11.0.0",
     "@astrojs/check": "^0.9.12",
-    "@astrojs/markdown-satteri": "^0.4.10",
+    "@astrojs/markdown-satteri": "^0.5.0",
     "@astrojs/mdx": "^8.1.6",
     "@astrojs/react": "^7.1.9",
     "@astrojs/sitemap": "^3.7.7",
@@ -71,7 +71,7 @@
     "eslint-plugin-react-refresh": "^0.5.7",
     "github-slugger": "^2.0.0",
     "prettier-plugin-astro": "^1.1.2",
-    "satteri": "^0.11.7",
+    "satteri": "^0.12.0",
     "satteri-autolink-headings": "^0.3.1",
     "satteri-callouts": "^1.0.2",
     "satteri-slug": "^0.3.1",
