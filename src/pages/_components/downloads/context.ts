@@ -1,6 +1,6 @@
 import { createClient, openAPIBuilder } from 'apiful'
 import { atom, computed, loadable } from 'atomous'
-import { mapValues, objectify, unique } from 'radashi'
+import { objectify, unique } from 'radashi'
 import { Downloads } from './data'
 
 const fetch = createClient({
@@ -24,8 +24,7 @@ export const $context = loadable(computed(async (_get, signal) => {
     signal,
   })
 
-  const projectsDict = objectify(data, project => project.id)
-  const rootProject = projectsDict[Downloads.rootProject.id]
+  const rootProject = data.find(({ id }) => id === Downloads.rootProject.id)
 
   if (!rootProject) throw new Error('Failed to get root project data')
 
@@ -56,7 +55,7 @@ export const $context = loadable(computed(async (_get, signal) => {
     ])
   })
 
-  const projectsData = mapValues(projectsDict, (project) => {
+  const projectsData = objectify(data, project => project.id, (project) => {
     const $versions = loadable(computed(async (get, signal) => {
       return await fetch('/project/{id|slug}/version', {
         path: { 'id|slug': project.id },
