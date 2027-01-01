@@ -38,7 +38,7 @@
     "file-saver": "^2.0.5",
     "ofetch": "^1.5.1",
     "pretty-bytes": "^7.2.0",
-    "radashi": "^12.9.6",
+    "radashi": "^13.0.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "react-dropzone": "^20.1.2",
